@@ -1,86 +1,129 @@
 # TubeRadar
 
-TubeRadar is a Python application that uses the Groq API to provide AI-powered functionality.
+Finding something to watch should not take longer than watching it. That is the idea of TubeRadar.
+
+TubeRadar is a Python application that uses the Groq API to help users decide what to watch. I created this project to learn about API integration and to see how AI could make the task of picking a show easier.
 
 ## Features
 
-- Uses the Groq API for AI-powered responses.
-- Loads API credentials securely using environment variables.
-- Uses Python and the `python-dotenv` package for configuration.
+- Uses the Groq API for AI-powered help.
+
+- Loads API keys securely through environment variables.
+
+- Uses `python-dotenv` to manage environment variables.
+
+- Built with Python and Tkinter.
 
 ## Requirements
 
-- Python 3.9 or later
-- A Groq API key
-- Required Python packages listed in `requirements.txt`
+Before you begin you need:
+
+- Python 3.9 or newer.
+
+- A Groq API key.
+
+- The packages listed in `requirements.txt`.
 
 ## Installation
 
-1. Clone this repository:
+First clone the repository:
 
-   ```bash
-   git clone https://github.com/adyaa2102-hue/tube_radar
-   ```
+```bash
 
-2. Open the project folder:
+git clone https://github.com/adyaa2102-hue/tube_radar
 
-   ```bash
-   cd tube_radar
-   ```
+```
 
-3. Install the dependencies:
+Move into the project directory:
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+```bash
 
-4. Create a file named `.env` in the project folder.
+cd tube_radar
 
-5. Add your Groq API key to the `.env` file:
+```
 
-   ```env
-   GROQ_API_KEY=your_groq_api_key_here
-   ```
+Install the required dependencies:
 
-   Replace the placeholder with your own API key.
+```bash
+
+python -m pip install -r requirements.txt
+
+```
+
+## Setting Up the API Key
+
+Create a file called `.env` in the project directory.
+
+Add your Groq API key to it:
+
+```env
+
+GROQ_API_KEY=your_groq_api_key_here
+
+```
+
+Replace the placeholder with your API key and you are ready.
 
 ## Running the Application
 
-Run the following command from the project folder:
+Once everything is ready run:
 
 ```bash
+
 python main.py
+
 ```
 
 ## API Key Security
 
-- Never upload your real `.env` file to GitHub.
-- The repository includes `.env.example` as a template.
-- Keep your API key private.
-- Each user should provide their own Groq API key.
+A reminder about API keys:
+
+- Do not upload your real `.env` file to GitHub.
+
+- Do not share your API key in places.
+
+- The repository contains a `.env.example` file that shows how to set the environment variables.
+
+- Anyone who runs the project should use their Groq API key.
 
 ## Project Structure
 
+Here is how the project files are arranged:
+
 ```text
+
 tube_radar/
+
+│
+
 ├── main.py
+
 ├── requirements.txt
-├── .env.example
-├── .gitignore
+
+├──.env.example
+
+├──.gitignore
+
 └── README.md
+
 ```
 
 ## Dependencies
 
-Install all required packages using:
+All required packages are listed in `requirements.txt`.
+
+To install them run:
 
 ```bash
+
 python -m pip install -r requirements.txt
+
 ```
 
-## License
+## A Little About the Project
 
-This project is available for personal and educational use. Add a license file if you want to specify formal reuse and distribution permissions.
+This was a way to experiment with Python and API integration while building something I would actually use. There is room, for improvement. I may add more features as I keep working on it.
+
 
 
 
