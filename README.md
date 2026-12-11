@@ -35,17 +35,17 @@ cd tube_radar
 python -m pip install -r requirements.txt
 ```
 
-## Setting Up the API Key
+## API Key Setup
 
-Create a file called `.env` in the project directory.
+1. Create a file called `.env` in the project directory.
 
-Add your Groq API key to it:
+2. Add your Groq API key to it:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Replace the placeholder with your API key.
+(replace the placeholder with your API key)
 
 ## Running the Application
 
@@ -57,7 +57,7 @@ python main.py
 
 ## Project Structure
 
-Here is how the project files are arranged:
+Arrangement of project files on github:
 
 ```text
 tube_radar/
@@ -81,11 +81,7 @@ python -m pip install -r requirements.txt
 
 ## AI Usage
 
-I used AI mainly for guidance during development. Since this was my first time working with API integration, I initially wrote an experimental version while learning how to work with the Groq API, followed by a more polished version.
-
-I also used AI to help me figure out how to get the demo link and to provide step-by-step terminal commands when I got stuck.
-
-Some commits show 0 minutes tracked because I was moving things around, replacing the initial experimental code with the polished version, and organizing the repository while preparing the final project. These changes happened outside my tracked coding sessions.
+I have used AI for guidances during development as this was my first time working with API keys. I used AI to learn how to manage and load environment variables. Initially I wrote a practice version while learning how to work with Groq API. Some commits show 0 minutes tracked because I was very confused while shipping and things got messy. As both codes were stored in my project files I was copying, pasting and deleting the code simultaneosly. These changes happened outside my tracked coding sessions.
 
 
 
