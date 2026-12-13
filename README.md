@@ -1,87 +1,38 @@
-# TubeRadar
-Have you ever been obsessed with a certain theme, vibe or aesthetic but were unable to watch and learn more about it ? If so, then TubeRadar is for you. The main idea is to help people avoid doomscrolling by allowing them to watch more about what they really want to know about while saving time comparing channels.
-
-## Features
-- Built using tkinter and python
-- Made by a beginner for a beginner
-- Winsome background that casts a charm on you
-- Uses Groq API key
-- Uses python.dotenv for loading environment variables
-
-
-## Requirements
-
-- Python 3.9 or newer.
-- A Groq API key.
-- The packages listed in `requirements.txt`.
-
-## Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/adyaa2102-hue/tube_radar
-```
-
-2. Move into the project directory:
-
-```bash
-cd tube_radar
-```
-
-3. Install the required dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## API Key Setup
-
-1. Create a file called `.env` in the project directory.
-
-2. Add your Groq API key to it:
-
-```env
-GROQ_API_KEY=your_groq_api_key_here
-```
-
-(replace the placeholder with your API key)
-
-## Running the Application
-
-Once everything is ready run:
-
-```bash
-python main.py
-```
-
-## Project Structure
-
-Arrangement of project files on github:
-
-```text
-tube_radar/
-│
-├── main.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
-```
-
-## Dependencies
-
-All required packages are listed in `requirements.txt`.
-
-To install them run:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## AI Usage
-
-I have used AI for guidances during development as this was my first time working with API keys. I used AI to learn how to manage and load environment variables. Initially I wrote a practice version while learning how to work with Groq API. Some commits show 0 minutes tracked because I was very confused while shipping and things got messy. As both codes were stored in my project files I was copying, pasting and deleting the code simultaneosly. These changes happened outside my tracked coding sessions.
+# Tube Radar
+    Tube Radar is an app made using python and tkinter that recommends users what channels to watch based on their preferred theme.
+## Screenshot
+    ![Tube Radar ->](![TubeRadar.png](../../Desktop/TubeRadar.png))
+## Demo link
+    [Try out Tube Radar here](https://github.com/adyaa2102-hue/tube_radar/releases)
+# Features
+    - Made using Python 3.14 model
+    - Made using tkinter
+    - Uses Groq API key
+    - Loads environment variables using python dot.env
+    - Gives recommendation in bullet points with a brief overview of what each channel provides
+# Installation Guide
+    1. Clone this repository:
+        git clone https://github.com/adyaa2102-hue/tube_radar
+    2. Move into the project directory:
+        cd tube_radar
+    3. Install the requirments listed in requirements.txt through pip command in terminal
+## How to set up API key
+    1. Create a file called .env in the project directory
+    2. Add your Groq API key to it:
+        'GROQ_API_KEY=your_groq_api_key_here'
+## How to run the application
+    1. After your done with everything run:
+        'python run'
+# How it works
+    Tube Radar works using Groq API key to connect the app with external data and AI models. It allows the app find information about the channels and generate recommendation based on preferences without building a massive databade from scratch.
+# What I learned
+    Tube Radar is my first time working with API keys while still learning how to build Graphical User Interfaces through python. The project involved watching endless tutorials to figure out the silliest bug in my code and learning how to generate readable answers for users though I have always visioned AI models to be prfect at everything. During Tube Radar i struggled to display basic boxes and recieve data entry from user.Connecting the information provided with the prompt given to AI model involved learning and problem solving in its own sort. Neverthless,Tube Radar is a memorable project for me.
+# Credits
+    [helped learn tkinter from basics](https://youtu.be/6aKmTV6eYt8?si=0NVve8B8Qev2XYWG)
+    [helped learn how to fetch Groq api key](https://youtu.be/TTG7Uo8lS1M?si=STC-hP_TK1Cyjzrf)
+# AI usage
+    I have used AI in this project for guidance as I created an experimental version of my code before writing a more polished and displayable version. AI has guided me during downloading of the API key and helped me learn more about infrasturcture of Groq API key.
+    AI was previously used in writing the README however I assure all readers that this version 100% written by a human.
 
 
 
