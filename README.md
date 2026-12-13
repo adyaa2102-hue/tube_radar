@@ -22,7 +22,7 @@
         'GROQ_API_KEY=your_groq_api_key_here'
 ## How to run the application
     1. After your done with everything run:
-        'python run'
+        'python run main.py'
 # How it works
     Tube Radar works using Groq API key to connect the app with external data and AI models. It allows the app find information about the channels and generate recommendation based on preferences without building a massive databade from scratch.
 # What I learned
