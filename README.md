@@ -33,7 +33,7 @@
     [helped learn how to fetch Groq api key](https://youtu.be/TTG7Uo8lS1M?si=STC-hP_TK1Cyjzrf)
 # AI usage
     I have used AI in this project for guidance as I created an experimental version of my code before writing a more polished and displayable version. AI has guided me during downloading of the API key and helped me learn more about infrasturcture of Groq API key.
-    AI was previously used in writing the README however I assure all readers that this version 100% written by a human.
+    AI was previously used in writing the README however I assure all readers that this version 100% human written.
 
 
 
