@@ -1,7 +1,8 @@
 # Tube Radar
     Tube Radar is an app made using python and tkinter that recommends users what channels to watch based on their preferred theme.
 ## Screenshot
-    ![Tube Radar ->](![TubeRadar.png](../../Desktop/TubeRadar.png))
+    ![Tube Radar ->](<img width="1470" height="956" alt="TubeRadar" src="https://github.com/user-attachments/assets/af698183-1770-49b1-868a-26d1044afc87" />
+)
 ## Demo link
     [Try out Tube Radar here](https://github.com/adyaa2102-hue/tube_radar/releases)
 # Features
