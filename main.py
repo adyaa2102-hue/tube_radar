@@ -8,11 +8,7 @@ from groq import Groq
 load_dotenv()
 
 API_KEY = os.getenv("API_KEY")
-
-if not API_KEY:
-    raise SystemExit("Missing API_KEY. Create a .env file (see .env.example).")
-
-client = Groq(api_key=API_KEY)
+client = Groq(api_key=API_KEY) if API_KEY else None
 
 BG = "#cb3b09"
 FG = "#eceada"
@@ -24,6 +20,16 @@ def get_text():
     topic = entry_1.get().strip()
     if not topic:
         messagebox.showwarning("TubeRadar", "Please enter a topic first.")
+        return
+
+    if not client:
+        answer_label.config(
+            text=(
+                f"Demo Mode (No API key found)\n\n"
+                f"{topic.title()} Deep Dive - Detailed tutorials and breakdowns\n\n"
+                f"Daily {topic} - Quick updates and highlights"
+            )
+        )
         return
 
     button_1.config(state="disabled", text="Searching...")
@@ -67,8 +73,10 @@ button_1 = tk.Button(window, bg=FG, fg=ACCENT, font=(FONT, 16),
                      text="best channels to watch", command=get_text)
 button_1.pack(pady=10)
 
+
 answer_label = tk.Label(window, text="", font=(FONT, 12), fg=FG, bg=BG,
                         justify="left", wraplength=740)
 answer_label.pack(pady=10)
 
 window.mainloop()
+
