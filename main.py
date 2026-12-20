@@ -8,14 +8,17 @@ from urllib.parse import quote_plus
 from dotenv import load_dotenv
 from groq import Groq
 
-
-
 load_dotenv()
 
-API_KEY = os.getenv("API_KEY")
-client = Groq(api_key=API_KEY) if API_KEY else None
+API_KEY = os.getenv("API_KEY", "").strip()
 
+client = None
 
+if API_KEY:
+    try:
+        client = Groq(api_key=API_KEY)
+    except Exception:
+        client = None
 
 BG = "#cb3b09"
 FG = "#eceada"
@@ -99,7 +102,6 @@ to explore more channels!
     )
 
 
-
 def get_text():
 
     topic = entry_1.get().strip()
@@ -111,12 +113,13 @@ def get_text():
         )
         return
 
-    
-    if not client:
+    if client is None:
+
         answer_label.config(
-            text="🔍 DEMO MODE\n\n" +
-            get_demo_recommendations(topic)
+            text="🔍 DEMO MODE (No API key required)\n\n"
+            + get_demo_recommendations(topic)
         )
+
         return
 
     button_1.config(
@@ -135,10 +138,9 @@ def get_text():
                 "role": "user",
                 "content": (
                     f"Recommend what channels to watch if I like {topic}. "
-                    "Give a short point-to-point answer in a way matching "
-                    "the given topic and use emojis matching the topic. "
-                    "Remove the * symbols and use sufficient spacing "
-                    "to make the answer look elegant and less congested."
+                    "Give a short point-to-point answer matching the topic. "
+                    "Use relevant emojis and sufficient spacing. "
+                    "Do not use asterisks."
                 ),
             }],
         )
@@ -149,9 +151,12 @@ def get_text():
 
     except Exception as e:
 
-        messagebox.showerror(
-            "TubeRadar",
-            f"Something went wrong:\n{e}"
+        answer_label.config(
+            text=(
+                "⚠️ AI SERVICE UNAVAILABLE\n"
+                "Switching to Demo Mode.\n\n"
+                + get_demo_recommendations(topic)
+            )
         )
 
     finally:
@@ -160,7 +165,6 @@ def get_text():
             state="normal",
             text="best channels to watch"
         )
-
 
 
 def search_youtube():
@@ -182,14 +186,11 @@ def search_youtube():
     webbrowser.open(url)
 
 
-
 window = tk.Tk()
 
 window.title("TubeRadar")
 window.geometry("800x800")
 window.configure(bg=BG)
-
-
 
 header = tk.Label(
     window,
@@ -198,9 +199,24 @@ header = tk.Label(
     fg=FG,
     bg=BG
 )
+
 header.pack(pady=10)
 
+mode_text = (
+    "AI MODE"
+    if client is not None
+    else "DEMO MODE • API KEY NOT REQUIRED"
+)
 
+mode_label = tk.Label(
+    window,
+    text=mode_text,
+    font=(FONT, 11),
+    fg=FG,
+    bg=BG
+)
+
+mode_label.pack(pady=5)
 
 label_1 = tk.Label(
     window,
@@ -209,9 +225,8 @@ label_1 = tk.Label(
     fg=FG,
     bg=BG
 )
+
 label_1.pack(pady=20, padx=20, anchor="w")
-
-
 
 entry_1 = tk.Entry(
     window,
@@ -221,8 +236,8 @@ entry_1 = tk.Entry(
     borderwidth=0,
     relief="flat"
 )
-entry_1.pack()
 
+entry_1.pack()
 
 button_1 = tk.Button(
     window,
@@ -232,9 +247,8 @@ button_1 = tk.Button(
     text="best channels to watch",
     command=get_text
 )
+
 button_1.pack(pady=10)
-
-
 
 answer_label = tk.Label(
     window,
@@ -245,9 +259,8 @@ answer_label = tk.Label(
     justify="left",
     wraplength=740
 )
+
 answer_label.pack(pady=10)
-
-
 
 search_button = tk.Button(
     window,
@@ -257,10 +270,10 @@ search_button = tk.Button(
     text="Explore on YouTube",
     command=search_youtube
 )
+
 search_button.pack(pady=5)
 
-
-
 window.mainloop()
+
 
 
