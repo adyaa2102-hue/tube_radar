@@ -5,7 +5,7 @@ from tkinter import messagebox
 import urllib.error
 import urllib.request
 
-BACKEND_URL = "https://tube-radar.onrender.com/"
+BACKEND_URL = "https://tube-radar.onrender.com/recommend"
 
 BG = "#cb3b09"
 FG = "#eceada"
