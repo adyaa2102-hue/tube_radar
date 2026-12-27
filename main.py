@@ -61,7 +61,7 @@ def get_text():
 
 window = tk.Tk()
 window.title("TubeRadar")
-window.geometry("800x800")
+window.geometry("800x800+100+100")
 window.configure(bg=BG)
 
 header = tk.Label(window, text="TubeRadar", font=(FONT, 30, "bold", "underline"), fg=FG, bg=BG)
@@ -93,6 +93,13 @@ answer_label = tk.Label(
     wraplength=740,
 )
 answer_label.pack(pady=10)
+window.update_idletasks()
+window.deiconify()
+window.lift()
+window.attributes("-topmost", True)
+window.after_idle(window.attributes, "-topmost", False)
+window.focus_force()
+entry_1.focus_set()
 
 window.mainloop()
 
